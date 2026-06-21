@@ -24,8 +24,8 @@ if (-not (Test-Path $VPS_KEY)) {
 $SshArgs = @("-i", $VPS_KEY, "-o", "StrictHostKeyChecking=accept-new")
 $Remote = "${VPS_USER}@${VPS_HOST}"
 
-Write-Host "==> Creating install dir on VPS..." -ForegroundColor Cyan
-ssh @SshArgs $Remote "sudo mkdir -p $VPS_INSTALL_DIR && sudo chown ubuntu:ubuntu $VPS_INSTALL_DIR"
+Write-Host "==> Creating project dir on VPS..." -ForegroundColor Cyan
+ssh @SshArgs $Remote "mkdir -p $VPS_INSTALL_DIR"
 
 Write-Host "==> Uploading project (may take a minute)..." -ForegroundColor Cyan
 scp @SshArgs -r `
@@ -40,7 +40,7 @@ scp @SshArgs -r `
 Write-Host "==> Running Ubuntu installer on VPS..." -ForegroundColor Cyan
 ssh @SshArgs $Remote @"
 cd $VPS_INSTALL_DIR && \
-sudo chmod +x deploy/ubuntu/*.sh && \
+chmod +x deploy/ubuntu/*.sh && \
 sudo bash deploy/ubuntu/install.sh
 "@
 

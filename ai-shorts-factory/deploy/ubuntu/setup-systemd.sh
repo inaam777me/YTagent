@@ -2,8 +2,8 @@
 # Enable systemd services on Ubuntu (auto-start on boot)
 set -euo pipefail
 
-INSTALL_DIR="${INSTALL_DIR:-/opt/ai-shorts-factory}"
-APP_USER="${APP_USER:-shorts}"
+INSTALL_DIR="${INSTALL_DIR:-/home/ubuntu/YTagent/ai-shorts-factory}"
+APP_USER="${APP_USER:-ubuntu}"
 
 if [[ -f /etc/os-release ]]; then
   # shellcheck source=/dev/null

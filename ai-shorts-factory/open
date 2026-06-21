@@ -3,8 +3,21 @@ cd c:\xampp\htdocs\YTagent\ai-shorts-factory
 .venv\Scripts\activate
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
-# Windows — SSH to Ubuntu VPS (double-click ssh-connect.bat)
-ssh -i "D:\oracle vm\ssh-key-2026-06-19.key" ubuntu@92.4.86.71
+# Windows — SSH to Ubuntu VPS
+ssh-connect.bat
 
-# Windows — upload + install on VPS (double-click deploy-to-vps.bat)
-powershell -ExecutionPolicy Bypass -File deploy-to-vps.ps1
+# Windows — upload to VPS
+deploy-to-vps.bat
+
+# ===== ON UBUNTU VPS =====
+# Project folder:
+#   /home/ubuntu/YTagent/ai-shorts-factory
+
+cd /home/ubuntu/YTagent/ai-shorts-factory
+sudo bash deploy/ubuntu/fix-permissions.sh
+sudo bash deploy/ubuntu/install.sh
+sudo nano deploy/ubuntu/ngrok.yml
+sudo nano .env
+sudo bash deploy/ubuntu/setup-systemd.sh
+sudo bash deploy/ubuntu/start.sh
+sudo bash deploy/ubuntu/status.sh
