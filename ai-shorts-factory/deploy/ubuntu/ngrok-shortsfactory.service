@@ -1,0 +1,20 @@
+[Unit]
+Description=ngrok tunnel for AI Shorts Factory (Ubuntu)
+After=network-online.target ai-shorts-factory.service
+Wants=network-online.target
+Requires=ai-shorts-factory.service
+
+[Service]
+Type=simple
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@INSTALL_DIR@
+ExecStart=/usr/bin/ngrok start --config @INSTALL_DIR@/deploy/ubuntu/ngrok.yml shorts-dashboard
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ngrok-shortsfactory
+
+[Install]
+WantedBy=multi-user.target

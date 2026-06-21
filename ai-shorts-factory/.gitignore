@@ -1,0 +1,34 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment and secrets
+.env
+credentials/
+deploy/linux/ngrok.yml
+deploy/ubuntu/ngrok.yml
+deploy/ubuntu/vps.env
+
+# Runtime data
+data/
+output/
+temp/
+logs/*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+# Ubuntu VPS — copy project then run on server:
+cd /opt/ai-shorts-factory
+sudo chmod +x deploy/ubuntu/*.sh
+sudo bash deploy/ubuntu/run.sh

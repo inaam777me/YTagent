@@ -1,0 +1,8 @@
+# Optional: add to C:\Users\YOUR_USER\.ssh\config
+# Then connect with: ssh ai-shorts-vps
+
+Host ai-shorts-vps
+    HostName 92.4.86.71
+    User ubuntu
+    IdentityFile D:\oracle vm\ssh-key-2026-06-19.key
+    StrictHostKeyChecking accept-new
